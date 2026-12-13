@@ -1,89 +1,76 @@
-vim.opt.wrap = false
-vim.opt.linebreak = false
+vim.o.wrap = false
+vim.o.linebreak = false
 
-vim.opt.number = true
-vim.opt.relativenumber = true
+vim.o.number = true
+vim.o.relativenumber = true
 
-vim.opt.signcolumn = "yes"
+vim.o.signcolumn = "yes"
 
-vim.opt.tabstop = 4
-vim.opt.softtabstop = 4
-vim.opt.shiftwidth = 4
-vim.opt.expandtab = true
-vim.opt.breakindent = true
-vim.opt.textwidth = 80
+vim.o.tabstop = 4
+vim.o.softtabstop = 4
+vim.o.shiftwidth = 4
+vim.o.expandtab = true
+vim.o.breakindent = true
+vim.o.textwidth = 80
 
-vim.opt.colorcolumn = "+1"
+vim.o.colorcolumn = "+1"
 
-vim.opt.cursorline = true
+vim.o.cursorline = true
 
-vim.opt.ignorecase = true
-vim.opt.smartcase = true
+vim.o.ignorecase = true
+vim.o.smartcase = true
 
-vim.opt.clipboard = "unnamedplus"
+vim.o.clipboard = "unnamedplus"
 
-vim.opt.backup = false
-vim.opt.writebackup = false
+vim.o.backup = false
+vim.o.writebackup = false
 
-vim.opt.hlsearch = true
-vim.opt.incsearch = true
+vim.o.wildignore = "*.o,*.a,*.so,*.swp,__pycache__,node_modules"
 
-vim.opt.wildignore = { "*.o", "*.a", "*.so", "*.swp", "__pycache__", "node_modules" }
+vim.o.list = true
+vim.o.listchars = "tab:» ,trail:·,nbsp:␣"
 
-vim.opt.list = true
-vim.opt.listchars = { tab = "» ", trail = "·", nbsp = "␣" }
+vim.o.termguicolors = true
 
-vim.opt.termguicolors = true
+vim.o.scrolloff = 10
 
-vim.opt.scrolloff = 10
+vim.o.updatetime = 250
 
-vim.opt.updatetime = 250
+vim.o.confirm = true
 
-vim.opt.confirm = true
+vim.o.splitright = true
+vim.o.splitbelow = true
 
-vim.opt.splitright = true
-vim.opt.splitbelow = true
+vim.o.inccommand = "split"
 
-vim.opt.inccommand = "split"
+vim.o.winborder = "rounded"
 
-vim.opt.foldmethod = "expr"
-vim.opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"
-vim.opt.foldlevel = 99
+vim.o.foldmethod = "expr"
+vim.o.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+vim.o.foldlevel = 99
 
 vim.diagnostic.config({
   signs = {
     text = {
-      [vim.diagnostic.severity.ERROR] = " ",
-      [vim.diagnostic.severity.WARN] = " ",
-      [vim.diagnostic.severity.INFO] = " ",
-      [vim.diagnostic.severity.HINT] = " ",
+      [vim.diagnostic.severity.ERROR] = " ",
+      [vim.diagnostic.severity.WARN] = " ",
+      [vim.diagnostic.severity.INFO] = " ",
+      [vim.diagnostic.severity.HINT] = " ",
     },
   },
   virtual_text = { source = "if_many" },
   severity_sort = true,
-  float = { border = "rounded", source = "if_many" },
+  float = { source = "if_many" },
 })
 
--- Enable undo file
--- Default XDG_STATE_HOME if needed
-if vim.env.XDG_STATE_HOME == nil or vim.env.XDG_STATE_HOME == "" then
-  vim.env.XDG_STATE_HOME = vim.env.HOME .. "/.local/state"
-end
+-- The default 'undodir' is already $XDG_STATE_HOME/nvim/undo.
+vim.o.undofile = true
 
-local undodir = vim.env.XDG_STATE_HOME .. "/nvim/undo"
+vim.o.statusline = " %f %m%r%=%{&ft}  %l:%c "
 
--- Create the directory if it doesn't exist
-vim.fn.mkdir(undodir, "p", 448) -- 448 = 0700 in decimal
-
-vim.opt.undofile = true
-vim.opt.undodir = undodir
-
-vim.opt.laststatus = 2
-vim.opt.statusline = " %f %m%r%=%{&ft}  %l:%c "
-
-vim.api.nvim_create_autocmd("TextYankPost", {
-  desc = "Briefly highlight yanked text",
+vim.api.nvim_create_autocmd({ "TextYankPost", "TextPutPost" }, {
+  desc = "Briefly highlight yanked/put text",
   callback = function()
-    vim.hl.on_yank()
+    vim.hl.hl_op()
   end,
 })
