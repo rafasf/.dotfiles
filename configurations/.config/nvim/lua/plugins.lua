@@ -26,6 +26,7 @@ vim.api.nvim_create_autocmd("PackChanged", {
 vim.pack.add({
   { src = gh("catppuccin/nvim"), name = "catppuccin" },
   gh("folke/snacks.nvim"),
+  gh("folke/which-key.nvim"),
   { src = gh("nvim-treesitter/nvim-treesitter"), version = "main" },
   { src = gh("nvim-treesitter/nvim-treesitter-textobjects"), version = "main" },
   gh("lewis6991/gitsigns.nvim"),
@@ -44,6 +45,7 @@ vim.pack.add({
 for _, module in ipairs({
   "colorscheme",
   "snacks",
+  "which-key",
   "nvim-treesitter",
   "nvim-treesitter-textobjects",
   "gitsigns",
